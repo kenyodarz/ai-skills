@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "AI Skills Suite: Arquitectura del Ecosistema",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "main-view",
+        "label": "Vista General",
+        "focus": [
+          "dev",
+          "kickstart",
+          "sdd",
+          "mcp",
+          "docs",
+          "ghpages"
+        ],
+        "note": "Flujo completo desde la inicialización del repositorio hasta la documentación y despliegue."
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "dev",
+      "type": "external",
+      "label": "Agente / Developer",
+      "sublabel": "Cursor, Antigravity, Copilot",
+      "pos": [40, 160],
+      "size": [170, 64]
+    },
+    {
+      "id": "kickstart",
+      "type": "backend",
+      "label": "java-devops-repo-kickstart",
+      "sublabel": "AGENTS.md + Rules + Hooks",
+      "pos": [370, 40],
+      "size": [210, 64],
+      "tag": "DevOps"
+    },
+    {
+      "id": "sdd",
+      "type": "backend",
+      "label": "java-sdd-workflow",
+      "sublabel": "Elephant-Goldfish + TDD",
+      "pos": [370, 160],
+      "size": [210, 64],
+      "tag": "SDD v3.0"
+    },
+    {
+      "id": "mcp",
+      "type": "backend",
+      "label": "java-api-to-mcp",
+      "sublabel": "Spring AI MCP Tools",
+      "pos": [370, 280],
+      "size": [210, 64],
+      "tag": "MCP"
+    },
+    {
+      "id": "docs",
+      "type": "backend",
+      "label": "codebase-docs",
+      "sublabel": "Diátaxis + Archify + Stack",
+      "pos": [730, 160],
+      "size": [200, 64],
+      "tag": "Docs"
+    },
+    {
+      "id": "ghpages",
+      "type": "cloud",
+      "label": "GitHub Pages",
+      "sublabel": "Material for MkDocs CI",
+      "pos": [1050, 160],
+      "size": [170, 64]
+    }
+  ],
+  "connections": [
+    { "from": "dev", "to": "kickstart", "label": "1. Gobernanza", "labelAt": [285, 58] },
+    { "from": "dev", "to": "sdd", "label": "2. Spec & TDD", "labelAt": [332, 178] },
+    { "from": "dev", "to": "mcp", "label": "3. API -> MCP", "labelAt": [285, 298] },
+    { "from": "kickstart", "to": "docs", "label": "AGENTS.md & rules/", "labelAt": [650, 58] },
+    { "from": "sdd", "to": "docs", "label": "Specs & ADRs", "labelAt": [695, 178] },
+    { "from": "mcp", "to": "docs", "label": "Contratos MCP", "labelAt": [650, 298] },
+    { "from": "docs", "to": "ghpages", "label": "docs-pages.yml", "labelAt": [990, 178] }
+  ]
+}

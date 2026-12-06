@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Secuencia de Adopción: Del Kickstart a GitHub Pages",
+    "quality_profile": "showcase",
+    "viewBox": [1080, 560],
+    "column_fit": "spread",
+    "animation": "trace",
+    "views": [
+      {
+        "id": "e2e-flow",
+        "label": "Flujo Completo",
+        "focus": ["dev", "kickstart", "sdd", "docs", "gh"],
+        "note": "Ciclo completo desde que el developer aplica las skills hasta la publicación automática."
+      }
+    ]
+  },
+  "participants": [
+    {
+      "id": "dev",
+      "type": "external",
+      "label": "Developer / Agente",
+      "sublabel": "CLI / IDE"
+    },
+    {
+      "id": "kickstart",
+      "type": "backend",
+      "label": "Repo Kickstart",
+      "sublabel": "inject-governance"
+    },
+    {
+      "id": "sdd",
+      "type": "backend",
+      "label": "SDD Workflow",
+      "sublabel": "Elefante + Peces"
+    },
+    {
+      "id": "docs",
+      "type": "backend",
+      "label": "Codebase Docs",
+      "sublabel": "Diátaxis + Archify"
+    },
+    {
+      "id": "gh",
+      "type": "cloud",
+      "label": "GitHub Pages",
+      "sublabel": "Actions CI"
+    }
+  ],
+  "segments": [
+    { "from": 150, "to": 240, "label": "Gobernanza Inicial" },
+    { "from": 250, "to": 350, "label": "Construcción SDD" },
+    { "from": 360, "to": 465, "label": "Documentación y CI" }
+  ],
+  "messages": [
+    { "id": "m1", "from": "dev", "to": "kickstart", "y": 175, "label": "1. inject-governance.ps1/.sh", "variant": "default" },
+    { "id": "m2", "from": "kickstart", "to": "dev", "y": 215, "label": "2. AGENTS.md + rules/ + hooks", "variant": "return" },
+    { "id": "m3", "from": "dev", "to": "sdd", "y": 280, "label": "3. sdd:brainstorm -> Spec -> Fases TDD", "variant": "emphasis" },
+    { "id": "m4", "from": "sdd", "to": "dev", "y": 325, "label": "4. Código verificado + Cero Drift", "variant": "return" },
+    { "id": "m5", "from": "dev", "to": "docs", "y": 385, "label": "5. init-codebase-docs + Archify", "variant": "default" },
+    { "id": "m6", "from": "docs", "to": "gh", "y": 415, "label": "6. Push a main -> mkdocs build", "variant": "emphasis" },
+    { "id": "m7", "from": "gh", "to": "dev", "y": 445, "label": "7. Portal publicado en GitHub Pages", "variant": "return" }
+  ]
+}

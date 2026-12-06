@@ -2,6 +2,9 @@
 
 Colección abierta de **Agent Skills** estandarizadas para desarrollo con agentes de IA (Cursor, Windsurf, Claude Code, GitHub Copilot, Antigravity / Gemini), enfocada en **documentación de codebases** y **ingeniería Java / Spring Boot con Clean Architecture**.
 
+> **Portal de Documentación (Diátaxis / GitHub Pages):** [docs/index.md](docs/index.md) · **Sitio GitHub Pages:** `https://kenyodarz.github.io/ai-skills/`  
+> **Diagramas Interactivos (Archify):** [Arquitectura](docs/diagrams/architecture_layers.html) · [Secuencia](docs/diagrams/sequence_main.html) · [Workflow](docs/diagrams/workflow_main.html)
+
 ---
 
 ## Catálogo de Skills
