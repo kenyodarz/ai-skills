@@ -1,0 +1,49 @@
+{
+    "skill_name": "java-sdd-workflow",
+    "evals": [
+        {
+            "id": 1,
+            "prompt": "Necesito planificar una nueva funcionalidad en un proyecto Java (Spring Boot & Clean Architecture) usando SDD. ¿Cómo iniciamos y qué estructura de archivos se genera en docs/sdd/?",
+            "expected_output": "Explicación del modo Wizard interactivo, levantamiento del Macro-Spec, Plan Maestro, primera fase atómica (FASE-01 de 2 a 4 archivos) y prompt de 7 bloques, respetando las directrices de arquitectura de Java (Spring Boot & Clean Architecture).",
+            "files": [],
+            "assertions": [
+                {
+                    "name": "Protocolo Wizard y Macro-Spec",
+                    "description": "Explica la entrevista interactiva del Wizard y la generación de la Macro-Spec"
+                },
+                {
+                    "name": "Estructura encapsulada docs/sdd/",
+                    "description": "Detalla la división en specs, plan, fases, prompts, resultados y templates"
+                },
+                {
+                    "name": "Regla de 2 a 4 archivos",
+                    "description": "Enfatiza que cada fase atómica no debe superar entre 2 y 4 archivos de lógica"
+                },
+                {
+                    "name": "Directivas arquitectónicas del stack",
+                    "description": "Aplica las directrices específicas de arquitectura para Java (Spring Boot & Clean Architecture)"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "prompt": "Un agente terminó de implementar una fase de código en Java (Spring Boot & Clean Architecture). ¿Cuáles son los pasos obligatorios para cerrar la fase antes de pasar a la siguiente?",
+            "expected_output": "Verificación de validaciones locales 100% verdes, documentación de evidencia en RESULTADO-FASE-XX.md, actualización del tablero vivo en ESTADO.md, generación de FASE-XX+1 con su prompt ejecutable de 7 bloques y commit semántico.",
+            "files": [],
+            "assertions": [
+                {
+                    "name": "Validación local 100% verde",
+                    "description": "Menciona la ejecución obligatoria de pruebas y compilación local sin errores"
+                },
+                {
+                    "name": "Artefactos de cierre",
+                    "description": "Requiere la creación de RESULTADO-FASE-XX.md y la actualización de ESTADO.md"
+                },
+                {
+                    "name": "Encadenamiento de siguiente fase",
+                    "description": "Explica la formulación de FASE-XX+1 y su prompt canónico de 7 bloques"
+                }
+            ]
+        }
+    ]
+}

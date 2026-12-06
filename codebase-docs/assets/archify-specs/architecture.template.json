@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Arquitectura General: Microservicio",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "main-view",
+        "label": "Vista General",
+        "focus": [
+          "user",
+          "entry",
+          "usecase",
+          "adapter",
+          "db"
+        ],
+        "note": "Flujo integral a través de Clean Architecture."
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "user",
+      "type": "external",
+      "label": "Canal Usuario",
+      "sublabel": "Clean Architecture Microservice",
+      "pos": [
+        50,
+        100
+      ],
+      "size": [
+        160,
+        60
+      ]
+    },
+    {
+      "id": "entry",
+      "type": "backend",
+      "label": "Entry Point",
+      "sublabel": "reactive-web :8080",
+      "brand": "spring",
+      "pos": [
+        290,
+        100
+      ],
+      "size": [
+        160,
+        60
+      ],
+      "tag": "Spring WebFlux"
+    },
+    {
+      "id": "usecase",
+      "type": "backend",
+      "label": "Casos de Uso",
+      "sublabel": "domain/usecase",
+      "brand": "spring",
+      "pos": [
+        530,
+        100
+      ],
+      "size": [
+        160,
+        60
+      ],
+      "tag": "Lógica Pura"
+    },
+    {
+      "id": "adapter",
+      "type": "backend",
+      "label": "Driven Adapter",
+      "sublabel": "infrastructure",
+      "brand": "spring",
+      "pos": [
+        770,
+        100
+      ],
+      "size": [
+        160,
+        60
+      ],
+      "tag": "Gateway"
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "Base de Datos",
+      "sublabel": "R2DBC PostgreSQL",
+      "pos": [
+        1010,
+        100
+      ],
+      "size": [
+        160,
+        60
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Capa de Dominio",
+      "wraps": [
+        "usecase"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Capa de Infraestructura",
+      "wraps": [
+        "entry",
+        "adapter",
+        "db"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "u-to-e",
+      "from": "user",
+      "to": "entry",
+      "label": "HTTP REST",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-to-u",
+      "from": "entry",
+      "to": "usecase",
+      "label": "ejecuta caso"
+    },
+    {
+      "id": "u-to-a",
+      "from": "usecase",
+      "to": "adapter",
+      "label": "usa puerto"
+    },
+    {
+      "id": "a-to-d",
+      "from": "adapter",
+      "to": "db",
+      "label": "persiste SQL"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Clean Architecture",
+      "items": [
+        "Aislamiento total del dominio y reglas de negocio.",
+        "Reactivo no bloqueante de extremo a extremo."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Flujo de Proceso: Ciclo de Vida y Decisiones",
+    "quality_profile": "showcase",
+    "animation": "trace",
+    "views": [
+      {
+        "id": "happy-path",
+        "label": "Camino Exitoso",
+        "focus": [
+          "start",
+          "receive",
+          "validate",
+          "process",
+          "persist",
+          "success"
+        ],
+        "note": "Flujo nominal desde la llegada del evento/petición hasta la respuesta exitosa."
+      },
+      {
+        "id": "validation-gate",
+        "label": "Comprobación de Reglas",
+        "focus": [
+          "receive",
+          "validate",
+          "rejected"
+        ],
+        "note": "Bifurcación ante reglas de negocio o validación de contrato insatisfecha."
+      }
+    ]
+  },
+  "lanes": [
+    {
+      "id": "entry",
+      "label": "Canal / Entrada"
+    },
+    {
+      "id": "policy",
+      "label": "Reglas y Validación",
+      "variant": "exception"
+    },
+    {
+      "id": "core",
+      "label": "Lógica de Negocio"
+    },
+    {
+      "id": "integration",
+      "label": "Persistencia e Infraestructura"
+    }
+  ],
+  "phases": [
+    {
+      "id": "intake",
+      "label": "Ingreso",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "rules",
+      "label": "Evaluación",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "persistence",
+      "label": "Finalización",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "dashed"
+    }
+  ],
+  "mainPath": [
+    "start",
+    "receive",
+    "validate",
+    "process",
+    "persist",
+    "success"
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "lane": "entry",
+      "col": 0,
+      "type": "external",
+      "label": "Petición / Evento",
+      "sublabel": "disparo del flujo",
+      "width": 140
+    },
+    {
+      "id": "receive",
+      "lane": "entry",
+      "col": 1,
+      "type": "backend",
+      "label": "Recepción",
+      "sublabel": "parseo y contexto",
+      "width": 140
+    },
+    {
+      "id": "validate",
+      "lane": "policy",
+      "col": 2,
+      "type": "security",
+      "label": "Validación de Reglas",
+      "sublabel": "contrato e identidad",
+      "tag": "política estricta",
+      "width": 140
+    },
+    {
+      "id": "rejected",
+      "lane": "policy",
+      "col": 3,
+      "type": "security",
+      "label": "Rechazado",
+      "sublabel": "error 400 / nack",
+      "width": 140
+    },
+    {
+      "id": "process",
+      "lane": "core",
+      "col": 3,
+      "type": "backend",
+      "label": "Procesar Caso de Uso",
+      "sublabel": "cálculo y reglas puras",
+      "tag": "lógica central",
+      "width": 140
+    },
+    {
+      "id": "persist",
+      "lane": "integration",
+      "col": 4,
+      "type": "database",
+      "label": "Persistir Estado",
+      "sublabel": "base de datos / evento",
+      "width": 140
+    },
+    {
+      "id": "success",
+      "lane": "entry",
+      "col": 5,
+      "type": "backend",
+      "label": "Respuesta Exitosa",
+      "sublabel": "200 OK / ack",
+      "width": 140
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1-start-receive",
+      "from": "start",
+      "to": "receive",
+      "variant": "default"
+    },
+    {
+      "id": "e2-receive-validate",
+      "from": "receive",
+      "to": "validate",
+      "label": "verificar",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e3-valid-approved",
+      "from": "validate",
+      "to": "process",
+      "label": "válido",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e4-valid-denied",
+      "from": "validate",
+      "to": "rejected",
+      "label": "inválido",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "e5-process-persist",
+      "from": "process",
+      "to": "persist",
+      "label": "guardar",
+      "variant": "default"
+    },
+    {
+      "id": "e6-persist-success",
+      "from": "persist",
+      "to": "success",
+      "variant": "emphasis",
+      "role": "return",
+      "fromSide": "right",
+      "toSide": "right",
+      "route": "outside-right",
+      "width": 1.2
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Decisiones Claras",
+      "items": [
+        "El carril de Reglas aísla las condiciones de rechazo temprano",
+        "El camino nominal continúa hacia el núcleo de negocio solo tras validación",
+        "La persistencia asegura el estado antes de emitir la confirmación final"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Control de Errores",
+      "items": [
+        "Cualquier fallo de validación interrumpe el flujo sin tocar la base de datos",
+        "Se emite respuesta tipada de error para trazabilidad del cliente"
+      ]
+    }
+  ]
+}

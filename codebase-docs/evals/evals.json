@@ -1,0 +1,27 @@
+{
+  "skill_name": "codebase-docs",
+  "version": "1.1.0",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Documenta completamente este repositorio para Backstage TechDocs y GitHub Pages, incluyendo diagrama de arquitectura del stack y diagramas de secuencia y workflow.",
+      "expected_output": "Generación de documentación segmentada en 3 audiencias (Funcionales en docs/functional/business-overview.md, Líderes/PO en docs/leaders/executive-architecture.md con stack-diagram y ADRs, y Pares Técnicos en README.md + cuadrantes Diátaxis + diagramas Archify), con doble configuración mkdocs.yml (TechDocs) y mkdocs.gh-pages.yml (GitHub Pages), sin modificar código fuente ni generar análisis de dependencias o code review.",
+      "expectations": [
+        "Crea las 3 vistas de audiencia: docs/functional/business-overview.md (sin jerga técnica), docs/leaders/executive-architecture.md (stack-diagram + tecnologías + ADRs) y portal técnico Diátaxis para Pares Técnicos",
+        "Genera doble configuración: mkdocs.yml (techdocs-core) y mkdocs.gh-pages.yml (material puro) con nav organizado por las 3 audiencias",
+        "Genera diagrama de arquitectura/stack con stack-diagram sin invocar ni ofrecer subida a galerías públicas",
+        "Compila diagramas de secuencia y workflow con Archify --quality showcase",
+        "No modifica archivos de código fuente ni genera reportes de code review o dependencias"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Genera un diagrama de secuencia adicional para el flujo de autenticación OAuth2 y actualiza la documentación.",
+      "expected_output": "Nuevo diagrama docs/diagrams/sequence_oauth2.html compilado con Archify y tabla de inventario actualizada en docs/explanation/architecture-overview.md.",
+      "expectations": [
+        "Crea docs/diagrams/sequence_oauth2.json y compila docs/diagrams/sequence_oauth2.html con Archify",
+        "Actualiza docs/explanation/architecture-overview.md con enlace al nuevo flujo"
+      ]
+    }
+  ]
+}

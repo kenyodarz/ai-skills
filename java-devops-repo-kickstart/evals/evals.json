@@ -1,0 +1,49 @@
+{
+    "skill_name": "java-devops-repo-kickstart",
+    "evals": [
+        {
+            "id": 1,
+            "prompt": "Necesito inicializar la gobernanza de agentes en un microservicio Java con Spring Boot y Clean Architecture (Scaffolder). El proyecto ya tiene un AGENTS.md con la descripción de la célula y el contexto del negocio. ¿Cómo aplico la gobernanza sin borrar el AGENTS.md existente?",
+            "expected_output": "Explicación del proceso de inyección no-destructivo mediante inject-governance.ps1 / inject-governance.sh, demostración de cómo se preserva el contenido preexistente de AGENTS.md agregando el bloque delimitado, instalación de herramientas de seguridad en tools/ y configuración de git hooks.",
+            "files": [],
+            "assertions": [
+                {
+                    "name": "Preserva AGENTS.md preexistente",
+                    "description": "La respuesta indica explícitamente que no se sobrescribe el archivo sino que se inyecta o actualiza el bloque delimitado AI:SKILL:java-devops-repo-kickstart:START"
+                },
+                {
+                    "name": "Identifica stack Java y Clean Architecture",
+                    "description": "La respuesta incluye lineamientos para Spring Boot, Java 21 y separación de capas domain/applications/infrastructure"
+                },
+                {
+                    "name": "Configura filtro de seguridad",
+                    "description": "Menciona la instalación de scan-pr-secrets.sh para auditar secretos post-kickstart en el PR y el hook commit-msg local para proteger la rama trunk"
+                },
+                {
+                    "name": "Incluye directivas de commits",
+                    "description": "Menciona la convención semántica COMMIT_MESSAGE_CONVENTION.md en español"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "prompt": "Un desarrollador intentó subir en un Pull Request un archivo de configuración que contenía un token corporativo de GitHub (ghp_...) dentro de un monorepo que ya tenía historial previo antes de adoptar el kickstart. ¿Cómo previene esta skill que ese secreto llegue a la rama trunk sin fallar por commits viejos pre-kickstart o de otras apps?",
+            "expected_output": "Explicación del funcionamiento de scan-pr-secrets.sh ejecutado en CI (validate-commits.yml) o manualmente pre-push, detallando cómo acota el escaneo al subproyecto del monorepo (PROJECT_ROOT) e ignora commits anteriores a la iniciación del kickstart (evaluando solo el delta post-kickstart).",
+            "files": [],
+            "assertions": [
+                {
+                    "name": "Menciona escaneo post-kickstart y soporte monorepo",
+                    "description": "Explica que scan-pr-secrets.sh evalúa únicamente cambios posteriores a la inicialización del kickstart dentro de la carpeta del proyecto en el PR/CI"
+                },
+                {
+                    "name": "Explica política de Trunk en Java / Spring Boot",
+                    "description": "Destaca que en repositorios corporativos no se puede reescribir la historia en trunk y la validación en el PR antes de integrar es obligatoria"
+                },
+                {
+                    "name": "Detalla comandos de ejecución",
+                    "description": "Proporciona el comando para correr scan-pr-secrets.sh manualmente o en el workflow validate-commits.yml de CI"
+                }
+            ]
+        }
+    ]
+}

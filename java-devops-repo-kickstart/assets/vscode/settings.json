@@ -1,0 +1,11 @@
+{
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "file": ".github/copilot-commit-message-instructions.md"
+    },
+    {
+      "text": "Usa solo COMMIT_TYPE(scope_snake_case): descripcion en espanol. Scope obligatorio. Prohibido ingles (add/update/fix/implement). Docs usa tipo docs, nunca feat. Ejemplo: docs(azure_devops): agregar guia integral de configuracion y gobernanza"
+    }
+  ]
+}
+

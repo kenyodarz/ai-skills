@@ -1,0 +1,49 @@
+{
+    "skill_name": "java-api-to-mcp",
+    "evals": [
+        {
+            "id": 1,
+            "prompt": "Necesito exponer endpoints de una API existente como herramientas MCP (Model Context Protocol) utilizando Spring AI en un microservicio con Clean Architecture (Scaffolder). ¿Cuál es el patrón arquitectónico requerido y qué restricciones aplican a la serialización y pureza del dominio?",
+            "expected_output": "Explicación del patrón de conexión indirecta Tool (@McpTool) -> UseCase -> Gateway Port -> Driven Adapter -> API externa, pureza estricta del dominio sin dependencias de frameworks ni anotaciones Jackson, uso exclusivo de Jackson 3 JsonMapper en infraestructura y seguridad Fail-Closed con Microsoft Entra ID.",
+            "files": [],
+            "assertions": [
+                {
+                    "name": "Cadena de responsabilidades Clean Architecture",
+                    "description": "Explica la cadena indirecta Tool -> UseCase -> Gateway -> Driven Adapter evitando llamadas directas"
+                },
+                {
+                    "name": "Pureza estricta del dominio",
+                    "description": "Establece que domain/model y domain/usecase no deben tener anotaciones de Spring, Jackson o Spring AI"
+                },
+                {
+                    "name": "Serialización con Jackson 3",
+                    "description": "Especifica el uso de tools.jackson.databind.json.JsonMapper en Driven Adapters prohibiendo ObjectMapper legado"
+                },
+                {
+                    "name": "Seguridad Fail-Closed",
+                    "description": "Requiere autenticación Entra ID denegando acceso si faltan roles o claims"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "prompt": "Al ejecutar el scaffolder de Bancolombia con soporte MCP, se generaron componentes y placeholders de ejemplo (Sample*). ¿Cuáles son los pasos de refinamiento y criterios de cierre (DoD) para una toolificación lista para producción?",
+            "expected_output": "Aislamiento o remoción de placeholders Sample*, implementación de contratos OpenAPI/Postman reales mapeados 1:1, pruebas unitarias de casos de uso y adaptadores simulando respuestas, validación del build local con ./gradlew check y commit semántico institucional.",
+            "files": [],
+            "assertions": [
+                {
+                    "name": "Aislamiento de placeholders",
+                    "description": "Explica la necesidad de reemplazar o eliminar las clases Sample generadas por el scaffolder"
+                },
+                {
+                    "name": "Mapeo 1 a 1 de capacidades",
+                    "description": "Detalla que cada método o endpoint se traduce en 1 modelo, 1 caso de uso, 1 puerto y 1 adaptador"
+                },
+                {
+                    "name": "Criterios de cierre y pruebas",
+                    "description": "Exige pruebas unitarias automatizadas y verificación local 100% verde antes de cerrar"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,59 @@
+// ==============================================================================
+// Instalacion de git hooks (equivalente al script `prepare` de web/package.json)
+//
+// Deliberadamente tolerante a fallos: en la construccion de la imagen Docker o
+// en agentes de CI con checkout parcial no existe .git, y el build NO debe
+// romperse por ello.
+// ==============================================================================
+abstract class InstallGitHooksTask extends DefaultTask {
+
+    @javax.inject.Inject
+    abstract ExecOperations getExecOperations()
+
+    @Internal
+    abstract DirectoryProperty getRepositoryRoot()
+
+    @TaskAction
+    void install() {
+        File root = repositoryRoot.get().asFile
+        // .git es un directorio en clones normales y un archivo en worktrees.
+        File gitMetadata = new File(root, '.git')
+        File hooksDir = new File(root, '.githooks')
+
+        if (!gitMetadata.exists()) {
+            logger.lifecycle('[git-hooks] No es un repositorio git; se omite la configuracion.')
+            return
+        }
+
+        if (!hooksDir.isDirectory()) {
+            logger.warn('[git-hooks] No existe .githooks; se omite la configuracion.')
+            return
+        }
+
+        gitConfig(root, 'core.hooksPath', '.githooks')
+        // Evita mensajes de commit con acentos corruptos en Windows.
+        gitConfig(root, 'i18n.commitEncoding', 'utf-8')
+        gitConfig(root, 'i18n.logOutputEncoding', 'utf-8')
+
+        // En Windows es un no-op; en Linux y macOS es indispensable.
+        if (!System.getProperty('os.name').toLowerCase().contains('windows')) {
+            hooksDir.listFiles()?.each { hook -> hook.setExecutable(true, false) }
+        }
+
+        logger.lifecycle('[git-hooks] Instalados: core.hooksPath=.githooks')
+    }
+
+    private void gitConfig(File root, String key, String value) {
+        execOperations.exec { spec ->
+            spec.workingDir = root
+            spec.commandLine 'git', 'config', key, value
+            spec.ignoreExitValue = true
+        }
+    }
+}
+
+tasks.register('installGitHooks', InstallGitHooksTask) {
+    group = 'git'
+    description = 'Configura core.hooksPath=.githooks para validar Conventional Commits'
+    repositoryRoot.set(rootProject.layout.projectDirectory)
+}

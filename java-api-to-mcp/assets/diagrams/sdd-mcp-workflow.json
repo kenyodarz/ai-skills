@@ -1,0 +1,86 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Java API to MCP Workflow (Spring Boot 4 & Spring AI 2.0.1)",
+    "animation": "trace",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "happy-path",
+        "label": "Flujo Completo de Ingesta a Tools MCP",
+        "focus": ["trigger", "inject", "scaffold_init", "domain_gen", "usecase_adapter", "spring_ai_tool"],
+        "note": "Ruta principal desde el contrato hasta las Tools MCP expuestas."
+      },
+      {
+        "id": "governance-gates",
+        "label": "Compuertas de Gobernanza y Seguridad",
+        "focus": ["inject", "fail_fast", "usecase_adapter", "entra_security", "dod_verify"],
+        "note": "Asegura validación estructural Fail-Fast y seguridad Entra ID Fail-Closed."
+      },
+      {
+        "id": "clean-architecture",
+        "label": "Mapeo 1:1 en Clean Architecture",
+        "focus": ["domain_gen", "usecase_adapter", "spring_ai_tool"],
+        "note": "Aislamiento de dominio, casos de uso y adaptadores desacoplados de red."
+      }
+    ],
+    "output": "docs/diagrams/sdd-mcp-workflow.html"
+  },
+  "lanes": [
+    { "id": "agent", "label": "Agent & Harness" },
+    { "id": "injection", "label": "Local SDD Framework" },
+    { "id": "scaffold", "label": "Bancolombia Scaffolder" },
+    { "id": "clean_arch", "label": "Clean Architecture & Spring AI" }
+  ],
+  "phases": [
+    { "id": "phase_intake", "label": "Fase 1: Ingesta & Fail-Fast", "fromCol": 0, "toCol": 1 },
+    { "id": "phase_bootstrap", "label": "Fase 2-3: Scaffolding", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "phase_toolify", "label": "Fase 4-5: Toolificación 1:1 & DoD", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "groups": [
+    { "id": "grp_intake", "label": "Inyección Autónoma", "lane": "injection", "fromCol": 0, "toCol": 1, "variant": "default" },
+    { "id": "grp_scaffold", "label": "Estructura Gradle", "lane": "scaffold", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "grp_runtime", "label": "Spring AI Tools", "lane": "clean_arch", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["trigger", "inject", "scaffold_init", "domain_gen", "usecase_adapter", "spring_ai_tool"],
+  "nodes": [
+    { "id": "trigger", "lane": "agent", "col": 0, "type": "external", "label": "Prompt Disparador", "sublabel": "OpenAPI / Postman", "width": 136 },
+    { "id": "inject", "lane": "injection", "col": 1, "type": "backend", "label": "Inyección Local", "sublabel": "inject-sdd.ps1 (sin red)", "width": 136 },
+    { "id": "fail_fast", "lane": "agent", "col": 1, "type": "security", "label": "Validación Fail-Fast", "sublabel": "17 archivos obligatorios", "tag": "hard blocker", "width": 136 },
+    { "id": "scaffold_init", "lane": "scaffold", "col": 2, "type": "backend", "label": "Scaffold Bootstrap", "sublabel": "gep mcp (Gradle 9.7.1)", "width": 136 },
+    { "id": "domain_gen", "lane": "scaffold", "col": 3, "type": "backend", "label": "Generación Dominio", "sublabel": "gradlew gm / guc", "width": 136 },
+    { "id": "usecase_adapter", "lane": "clean_arch", "col": 4, "type": "backend", "label": "Dominio + Adapter", "sublabel": "UseCase -> JsonMapper", "width": 136 },
+    { "id": "entra_security", "lane": "agent", "col": 4, "type": "security", "label": "Seguridad Entra ID", "sublabel": "Fail-Closed PreAuthorize", "tag": "cero confianza", "width": 136 },
+    { "id": "spring_ai_tool", "lane": "clean_arch", "col": 5, "type": "cloud", "label": "Tools Spring AI", "sublabel": "@McpTool (Spring AI 2.0.1)", "tag": "1:1 mapping", "width": 136 },
+    { "id": "dod_verify", "lane": "agent", "col": 5, "type": "backend", "label": "DoD & Trazabilidad", "sublabel": "Limpieza Samples + Tests", "width": 136 }
+  ],
+  "edges": [
+    { "id": "e_trigger_inject", "from": "trigger", "to": "inject", "label": "inicia inyección", "variant": "default" },
+    { "id": "e_inject_failfast", "from": "inject", "to": "fail_fast", "label": "audita 17 archivos", "variant": "security", "role": "branch" },
+    { "id": "e_inject_scaffold", "from": "inject", "to": "scaffold_init", "label": "baseline validado", "variant": "emphasis" },
+    { "id": "e_scaffold_domain", "from": "scaffold_init", "to": "domain_gen", "label": "itera endpoints", "variant": "default" },
+    { "id": "e_domain_cleanarch", "from": "domain_gen", "to": "usecase_adapter", "label": "ensambla cadena 1:1", "variant": "default" },
+    { "id": "e_cleanarch_security", "from": "usecase_adapter", "to": "entra_security", "label": "valida roles", "variant": "security", "role": "branch" },
+    { "id": "e_cleanarch_tool", "from": "usecase_adapter", "to": "spring_ai_tool", "label": "expone @McpTool", "variant": "emphasis" },
+    { "id": "e_tool_dod", "from": "spring_ai_tool", "to": "dod_verify", "label": "gradlew test + DoD", "variant": "dashed", "role": "branch" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Clean Architecture & SDD",
+      "items": [
+        "1 Método HTTP = 1 Modelo de Dominio + 1 Caso de Uso + 1 Adapter JsonMapper + 1 MCP Tool",
+        "Dominio puro; serialización Jackson 3 JsonMapper en adaptadores y URLs en application.yaml"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Gobernanza y Autonomía",
+      "items": [
+        "Gobernanza multi-agente con AGENTS.md y spring-rules.md",
+        "Inyección 100% local sin llamadas a Gist ni clonado de GitHub"
+      ]
+    }
+  ]
+}
